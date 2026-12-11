@@ -1,0 +1,63 @@
+name: Profil-Steuerung
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profil-steuerung
+  cancel-in-progress: false
+
+jobs:
+  befehl:
+    if: startsWith(github.event.issue.title, 'cmd:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Befehl ausführen und Gerät neu zeichnen
+        id: run
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          USER: ${{ github.event.issue.user.login }}
+        run: python scripts/control.py "$TITLE" "$USER"
+
+      - name: Änderung speichern
+        run: |
+          git config user.name  "profil-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/device.svg state/device.json
+          git diff --cached --quiet || git commit -m "Befehl von @${{ github.event.issue.user.login }}"
+          git push
+
+      # Optional: Befehl an ein echtes Gerät weiterreichen.
+      # Lege dafür in Supabase eine Tabelle "commands" (user text, cmd text) an
+      # und hinterlege SUPABASE_URL und SUPABASE_KEY als Repository-Secrets.
+      # Ein ESP32 oder Raspberry Pi kann die Tabelle per Realtime abonnieren.
+      - name: An Supabase weiterreichen (optional)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TITLE: ${{ github.event.issue.title }}
+          USER: ${{ github.event.issue.user.login }}
+        if: env.SUPABASE_URL != ''
+        run: |
+          jq -n --arg u "$USER" --arg c "$TITLE" '{user:$u, cmd:$c}' > body.json
+          curl -sS -X POST "$SUPABASE_URL/rest/v1/commands" \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" \
+            -H "Content-Type: application/json" --data @body.json
+
+      - name: Antworten und Issue schließen
+        uses: actions/github-script@v7
+        env:
+          MESSAGE: ${{ steps.run.outputs.message }}
+        with:
+          script: |
+            const msg = process.env.MESSAGE || "Befehl nicht erkannt.";
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number,
+              body: msg + "\n\nDas Profil aktualisiert sich in ein bis zwei Minuten." });
+            await github.rest.issues.update({ ...context.repo, issue_number: context.issue.number, state: "closed" });
