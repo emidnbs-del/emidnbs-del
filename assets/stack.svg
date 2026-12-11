@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1117"/><stop offset="1" stop-color="#0f1c24"/></linearGradient></defs>
+<style>.box{opacity:0;animation:in .6s ease forwards}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}</style>
+<rect width="1200" height="380" rx="14" fill="url(#bg)" stroke="#22313c"/>
+<text x="40" y="50" font-size="20" font-weight="700" fill="#e6edf3">Vom Gerät bis zur App</text>
+<text x="40" y="74" font-size="13" fill="#7d8b96">die Ebenen, in denen ich mich bewege</text>
+<line x1="292" y1="225.0" x2="886" y2="225.0" stroke="#2a3a46" stroke-width="2" stroke-dasharray="4 6"/>
+<circle r="5" cy="225.0" fill="#f5a524"><animate attributeName="cx" values="292;886" dur="3s" begin="0s" repeatCount="indefinite"/><animate attributeName="fill" values="#f5a524;#3fd0c9;#4ade80;#a78bfa" dur="3s" begin="0s" repeatCount="indefinite"/></circle>
+<circle r="5" cy="225.0" fill="#f5a524"><animate attributeName="cx" values="292;886" dur="3s" begin="1s" repeatCount="indefinite"/><animate attributeName="fill" values="#f5a524;#3fd0c9;#4ade80;#a78bfa" dur="3s" begin="1s" repeatCount="indefinite"/></circle>
+<circle r="5" cy="225.0" fill="#f5a524"><animate attributeName="cx" values="292;886" dur="3s" begin="2s" repeatCount="indefinite"/><animate attributeName="fill" values="#f5a524;#3fd0c9;#4ade80;#a78bfa" dur="3s" begin="2s" repeatCount="indefinite"/></circle>
+<g class="box" style="animation-delay:0.2s"><rect x="40" y="110" width="252" height="230" rx="12" fill="#101a22" stroke="#f5a524" stroke-opacity=".55"/><rect x="40" y="110" width="252" height="4" rx="2" fill="#f5a524"/><text x="60" y="150" font-size="15" font-weight="700" fill="#f5a524">01 · DEVICES</text>
+<circle cx="64" cy="185" r="3" fill="#f5a524"/><text x="76" y="190" font-size="14" fill="#e6edf3">Sensoren &amp; Aktoren</text>
+<circle cx="64" cy="221" r="3" fill="#f5a524"/><text x="76" y="226" font-size="14" fill="#e6edf3">Feldbusse &amp; Modbus</text>
+<circle cx="64" cy="257" r="3" fill="#f5a524"/><text x="76" y="262" font-size="14" fill="#e6edf3">Serielle Schnittstellen</text>
+<circle cx="64" cy="293" r="3" fill="#f5a524"/><text x="76" y="298" font-size="14" fill="#e6edf3">Embedded</text>
+</g>
+<g class="box" style="animation-delay:0.45s"><rect x="322" y="110" width="252" height="230" rx="12" fill="#101a22" stroke="#3fd0c9" stroke-opacity=".55"/><rect x="322" y="110" width="252" height="4" rx="2" fill="#3fd0c9"/><text x="342" y="150" font-size="15" font-weight="700" fill="#3fd0c9">02 · EDGE</text>
+<circle cx="346" cy="185" r="3" fill="#3fd0c9"/><text x="358" y="190" font-size="14" fill="#e6edf3">IoT-Gateways</text>
+<circle cx="346" cy="221" r="3" fill="#3fd0c9"/><text x="358" y="226" font-size="14" fill="#e6edf3">MQTT &amp; OPC UA</text>
+<circle cx="346" cy="257" r="3" fill="#3fd0c9"/><text x="358" y="262" font-size="14" fill="#e6edf3">Docker-Container</text>
+<circle cx="346" cy="293" r="3" fill="#3fd0c9"/><text x="358" y="298" font-size="14" fill="#e6edf3">Linux</text>
+</g>
+<g class="box" style="animation-delay:0.7s"><rect x="604" y="110" width="252" height="230" rx="12" fill="#101a22" stroke="#4ade80" stroke-opacity=".55"/><rect x="604" y="110" width="252" height="4" rx="2" fill="#4ade80"/><text x="624" y="150" font-size="15" font-weight="700" fill="#4ade80">03 · BACKEND</text>
+<circle cx="628" cy="185" r="3" fill="#4ade80"/><text x="640" y="190" font-size="14" fill="#e6edf3">Supabase</text>
+<circle cx="628" cy="221" r="3" fill="#4ade80"/><text x="640" y="226" font-size="14" fill="#e6edf3">PostgreSQL</text>
+<circle cx="628" cy="257" r="3" fill="#4ade80"/><text x="640" y="262" font-size="14" fill="#e6edf3">Auth &amp; Realtime</text>
+<circle cx="628" cy="293" r="3" fill="#4ade80"/><text x="640" y="298" font-size="14" fill="#e6edf3">REST APIs</text>
+</g>
+<g class="box" style="animation-delay:0.95s"><rect x="886" y="110" width="252" height="230" rx="12" fill="#101a22" stroke="#a78bfa" stroke-opacity=".55"/><rect x="886" y="110" width="252" height="4" rx="2" fill="#a78bfa"/><text x="906" y="150" font-size="15" font-weight="700" fill="#a78bfa">04 · APPS &amp; UI</text>
+<circle cx="910" cy="185" r="3" fill="#a78bfa"/><text x="922" y="190" font-size="14" fill="#e6edf3">App-Entwicklung</text>
+<circle cx="910" cy="221" r="3" fill="#a78bfa"/><text x="922" y="226" font-size="14" fill="#e6edf3">Web-Apps &amp; Dashboards</text>
+<circle cx="910" cy="257" r="3" fill="#a78bfa"/><text x="922" y="262" font-size="14" fill="#e6edf3">UI/UX in Figma</text>
+<circle cx="910" cy="293" r="3" fill="#a78bfa"/><text x="922" y="298" font-size="14" fill="#e6edf3">Klick-Prototypen</text>
+</g>
+<text x="40" y="360" font-size="12" fill="#7d8b96">Tools: Supabase · Figma · Docker · Linux · Git · VS Code · KI-Assistenten · CAD &amp; 3D-Druck</text></svg>
